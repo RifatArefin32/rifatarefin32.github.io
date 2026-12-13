@@ -1,0 +1,75 @@
+% Author: Rifat Arefin
+\documentclass[letterpaper,11pt]{article}
+\usepackage[english]{babel}
+\usepackage[margin=1in]{geometry}
+\usepackage{charter}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+
+% Application details
+\newcommand{\recipientname}{Registrar}
+\newcommand{\position}{Lecturer}
+\newcommand{\universityname}{United International University}
+\newcommand{\universityaddress}{United City, Madani Ave, Dhaka-1212}
+\newcommand{\department}{Department of Computer Science \& Engineering}
+
+\newcommand{\CoverLetterSignature}{%
+    \IfFileExists{../../img/My Signature.jpg}{%
+        \includegraphics[height=1.2cm]{../../img/My Signature.jpg}\par
+    }{%
+        \IfFileExists{assets/img/My Signature.jpg}{%
+            \includegraphics[height=1.2cm]{assets/img/My Signature.jpg}\par
+        }{}%
+    }%
+}
+
+\begin{document}
+
+%-------------------------------------------------------------------------------
+% Recipient
+%-------------------------------------------------------------------------------
+
+\today
+
+\recipientname\\
+\universityname\\
+\universityaddress
+
+\textbf{Subject: Application for the \position{} Position in the \department{}}
+
+Sir,
+
+I am applying for the \position{} position in the \department{} at \universityname.
+I earned my B.Sc.\ in Computer Science and Engineering from Khulna University of
+Engineering \& Technology (KUET) with a CGPA of 3.81 out of 4.00.
+
+My research experience spans image processing and deep learning. In a study published 
+by the Association for Computing Machinery (ACM), I preprocessed MRI images and evaluated 
+deep learning models for Alzheimer's disease classification from structural MRI.
+
+My professional Software Engineering experience at Fiftytwo Digital Ltd. and Brain Station 23 PLC. 
+includes developing production software and backend services. I would draw on this background 
+to teach software design, development, and debugging. Having competed in programming contests 
+and mentored contestants at KUET, I would also help students strengthen their algorithmic 
+problem-solving skills.
+
+Thank you for reviewing my application. I look forward to the opportunity to discuss my 
+research and teaching plans in an interview, and I am happy to provide any additional materials 
+you may require.
+
+
+Sincerely,\par
+\CoverLetterSignature
+\textbf{Rifat Arefin} \\
+Email: \href{mailto:arefinrifat786@gmail.com}{arefinrifat786@gmail.com} \\
+Phone: +880~1881445919 \\
+Address: Road-1, House-2, Block-F, Mirpur-2, Dhaka-1216
+
+\end{document}

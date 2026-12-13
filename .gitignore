@@ -2,3 +2,6 @@
 /assets/resume/*
 !/assets/resume/*.tex
 !/assets/resume/*.pdf
+!/assets/resume/academic/
+/assets/resume/academic/*
+!/assets/resume/academic/cover_letter_of_rifat_arefin.tex
