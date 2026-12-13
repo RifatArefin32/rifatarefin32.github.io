@@ -8,8 +8,6 @@
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage{marvosym}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
 \usepackage{fontawesome5}
@@ -17,21 +15,18 @@
 \usepackage{enumitem}
 \usepackage{graphicx}
 \graphicspath{{../img/}{assets/img/}}
+\usepackage{hyperref}
 
 \setlength{\multicolsep}{-3.0pt}
 \setlength{\columnsep}{-1pt}
 \input{glyphtounicode}
 
-%----------FONT OPTIONS----------
+% Font configuration
 % serif
 \usepackage{CormorantGaramond}
 \usepackage{charter}
 
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+\pagestyle{empty}
 
 % Adjust margins
 \addtolength{\oddsidemargin}{-0.5in}
@@ -39,7 +34,6 @@
 \addtolength{\textwidth}{1.0in}
 \addtolength{\topmargin}{-0.5in} % Top margin
 \addtolength{\textheight}{1.0in}
-\setlength{\footskip}{6pt}
 
 \urlstyle{same}
 
@@ -55,42 +49,28 @@
 \definecolor{SlateGray}{RGB}{112, 128, 144}
 \definecolor{urlcolor}{RGB}{0, 45, 179}
 
-% This lines are used to customize the hyper links
 \hypersetup{
     colorlinks=true,
     linkcolor=red,
-    urlcolor= NavyBlue
+    urlcolor=NavyBlue
 }
 
 % Sections formatting
-\titleformat{\section}
-{\scshape\raggedright\large\bfseries}
-{}{0em}{}
-[\color{black}\titlerule\vspace{-5pt}]
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 % Ensure that generate pdf is machine readable/ATS parsable
 \pdfgentounicode=1
 
-
-%-------------------------
 % Custom commands
-%-------------------------
-\newcommand{\researchProjectItem}[3]{
+\newcommand{\resumeSubSubheading}[2]{
     \item
-    \begin{tabular*}
-        {\linewidth}
-        {@{}p{0.78\linewidth}@{\extracolsep{\fill}}r@{}}
-        #1 & \small\textbf{#2}
-    \end{tabular*}
-    
-    \small #3
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+        \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
 }
 
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
-\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
 \newcommand{\resumeSubheading}[4]{
   \item
     \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
@@ -98,92 +78,178 @@
         \textit{\small#3} & \textit{\small #4} \\
     \end{tabular*}
 }
+
+\newcommand{\researchProjectItem}[3]{
+    \item
+        \noindent
+        \begin{minipage}[t]{0.8\textwidth}
+            #1 \vspace{3pt}
+        \end{minipage}%
+        \hfill%
+        \begin{minipage}[t]{0.2\textwidth}
+            \raggedleft
+            \raisebox{0pt}[0pt][0pt]{\textbf{\small #2}}
+        \end{minipage}
+        \begin{minipage}[t]{1.0\textwidth}
+            \small #3
+        \end{minipage}
+        \vspace{-5pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 
 \newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in]}
 \newcommand{\resumeItemListEnd}{\end{itemize}}
 
-\newcommand{\ExperienceItemListStart}{\vspace{5pt}\begin{itemize}[leftmargin=0.3in]}
+\newcommand{\ExperienceItemListStart}{\begin{itemize}[leftmargin=0.3in]}
 \newcommand{\ExperienceItemListEnd}{\end{itemize}}
 
 \newcommand{\resumeItem}[1]{\item {#1}}
 \newcommand{\resumeItemSmall}[1]{\item \small{#1}}
-%-------------------------------------------
-
 
 
 
 %%%%%%%%%%%%%%%%%%%%  RESUME Starts Here  %%%%%%%%%%%%%%%%%%%%
 \begin{document}
 
+
+
 %%%%%%%%%%%%%%%%%%%%  Title  %%%%%%%%%%%%%%%%%%%%
 \noindent
-\begin{tabularx}{\textwidth}{@{}lX@{}}
-    \begin{minipage}[t]{0.8\textwidth}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+    \begin{minipage}[t]{\linewidth}
+        \vspace{0pt}
+        \raggedright
+        {\Huge \scshape Rifat Arefin} \\
         \vspace{5pt}
-        \begin{flushleft}
-            {\Huge \scshape Rifat Arefin} \\
-            \vspace{5pt}
-            Road-1, House-2, Block-F, Nasimbag, Mirpur-2, Dhaka-1216 \\
-            \vspace{5pt}
-            \raisebox{-0.0\height}\faPhone\ +880--1881445919 ~ \\
-            \vspace{5pt}
-            \href{mailto:arefinrifat786@gmail.com}{\raisebox{-0.1\height}\faEnvelope\  \underline{arefinrifat786@gmail.com}} ~ 
-            \href{https://www.linkedin.com/in/rifatarefin32/}{\raisebox{-0.1\height}\faLinkedin\ \underline{linkedin.com/in/Rifat Arefin}} \\
-            \vspace{5pt}
-            \href{https://github.com/RifatArefin32}{\raisebox{-0.1\height}\faGithub\ \underline{github.com/RifatArefin32}} ~
-            \href{https://rifatarefin32.github.io/}{\raisebox{-0.1\height}\faLink\ \underline{My Porfolio}}    
-        \end{flushleft}
+        Road-1, House-2, Block-F, Mirpur-2, Dhaka-1216 \\
+        \vspace{5pt}
+        \raisebox{-0.0\height}\faPhone\ +880--1881445919 ~ \\
+        \vspace{5pt}
+        \href{mailto:arefinrifat786@gmail.com}{\raisebox{-0.1\height}\faEnvelope\  \underline{arefinrifat786@gmail.com}} ~
+        \href{https://rifatarefin32.github.io/}{\raisebox{-0.1\height}\faGlobe\ \underline{My Portfolio}} \\
+        \vspace{7pt}
+        \href{https://www.linkedin.com/in/rifatarefin32/}{\raisebox{-0.1\height}\faLinkedin\ \underline{linkedin.com/in/Rifat Arefin}} ~
+        \href{https://github.com/RifatArefin32}{\raisebox{-0.1\height}\faGithub\ \underline{github.com/RifatArefin32}}
     \end{minipage}
     &
-    \begin{minipage}[t]{0.2\textwidth}
-        \vspace{-30pt}
-        \includegraphics[width=\textwidth]{resume_image.png}
+    \begin{minipage}[t]{0.18\textwidth}
+        \vspace{0pt}
+        \includegraphics[width=\linewidth]{resume_image.png}
     \end{minipage}
 \end{tabularx}
 \vspace{-10pt}
 
-%%%%%%%%%%%%%%%%%%%%  Career Objectives  %%%%%%%%%%%%%%%%%%%%
-\section{Career Objective}
-\justify
-Backend-focused Software Engineer with experience in designing and developing scalable, reliable, 
-and maintainable software systems using modern engineering practices. Passionate about building 
-secure and high-performance backend solutions while exploring the intersection of Artificial 
-Intelligence, Machine Learning, and Cybersecurity. Aspiring to contribute to impactful research 
-and engineering solutions that address emerging challenges in intelligent and secure computing.
 
-%%%%%%%%%%%%%%%%%%%%  Professional Experiences  %%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%  Career Objectives  %%%%%%%%%%%%%%%%%%%%
+% \section{Career Objective}
+% \justify
+% %%%%% Software Engineer with Research Interest in AI, ML, and Cybersecurity %%%%%
+% Backend-focused Software Engineer with experience in designing and developing scalable, reliable, 
+% and maintainable software systems using modern engineering practices. Passionate about building 
+% secure and high-performance backend solutions while exploring the intersection of Artificial 
+% Intelligence, Machine Learning, and Cybersecurity. Aspiring to contribute to impactful research 
+% and engineering solutions that address emerging challenges in intelligent and secure computing.
+% %%%%% Academia and Research Interest with Software Engineering Experience %%%%%
+% Research-oriented academic profile with interests in machine learning, AI security, and cybersecurity, 
+% alongside research, teaching, and student mentorship. Building on research experience in deep learning 
+% for structural MRI analysis, with a focus on investigating the reliability, robustness, and security of 
+% machine learning systems. Industry experience in developing and maintaining production backend systems 
+% provides practical insights into software design, testing, and debugging that complement research and 
+% academic instruction.
+
+
+
+%%%%%%%%%%%%%%%%%%%%  Professional Experiences  %%%%%%%%%%%%%
 \section{Professional Experiences}
 \resumeSubHeadingListStart
-    %item-1: Fiftytwo Digital Ltd.
+   
+    % Fiftytwo Digital Ltd
     \resumeSubheading
     {Software Engineer}{March 2025 -- Present}
     {Fiftytwo Digital Ltd.}{Dhaka, Bangladesh}
-    \vspace{-10pt}
+    \vspace{-12pt}
     \ExperienceItemListStart
-        \resumeItemSmall{Contributed to the development of VIKING POS as a member of the POS Product Team of Fiftytwo A/S, Denmark} \vspace{-2pt}
-        \resumeItemSmall{Developed core functionality and business logic for numerous features using C++} \vspace{-2pt}
-        \resumeItemSmall{Developed device driver code to enable efficient communication between the software and various hardware systems} \vspace{-2pt}
-        \resumeItemSmall{Identified, debugged, and resolved software issues to improve product stability and reliability} \vspace{-2pt}
-        \resumeItem{\textbf{Skills: C++, Python, Bash, Linux, Multi-threading system, Docker, Hardware–Software Integration, Test Driven Development}}
+        \resumeItemSmall{Working in Viking POS software that has million of transactions in a day across different European countries} \vspace{-2pt}
+        \resumeItemSmall{Working in the core POS product team, Fiftytwo A/S, Denmark} \vspace{-2pt}
+        \resumeItemSmall{Developed core features like offline card payment system, receipt reprint} \vspace{-2pt}
+        \resumeItemSmall{Involved in the improvements of different core features and bug fixing} \vspace{-2pt}
+        \resumeItem{\textbf{Skills:  C++, Python, Bash, Linux, REST API, SQL, Event-Driven Microservices Architecture, Test-Driven Programming etc.}}
     \ExperienceItemListEnd
     
-    \vspace{2pt} % new line space
-
-    %item-2: Brain Station 23
+    % Brain Station 23
     \resumeSubheading
-    {Software Engineer I}{March 2024 -- March 2025}
+    {Software Engineer I}{March 2024 -- Present}
     {Brain Station 23 PLC.}{Dhaka, Bangladesh}
     \vspace{-12pt}
     \ExperienceItemListStart
-        \resumeItemSmall{Contributed in TEQ, a multi-company vehicle management platform, for managing buses in Norway. Responsible for both frontend and backend development. Python (Django), Vue.js, MongoDB and PostgreSQL are used in this project} \vspace{-2pt}
-        \resumeItemSmall{Contributed to the backend of Pyramid, an online job posting and assessment platform. PHP, Laravel, Moodle, MySQL and Docker etc. are used} \vspace{-2pt}
-        \resumeItemSmall{Developed asset management system for Brain Station 23 PLC using PHP, Laravel, and MySQL} \vspace{-2pt}
-        \resumeItemSmall{Developed and maintained e-commerce and portfolio websites using WordPress} \vspace{-2pt}
-        \resumeItemSmall{Developed various custom Moodle plugins to meet specific client requirements on different LMS projects} \vspace{-2pt}
-        \resumeItem{\textbf{Skills: Python, Django, PHP, Laravel, WordPress, Moodle, Docker, MySQL, PostgreSQL, MongoDB}}
+        \resumeItemSmall{Contributed in the backend of TEQ, a Norwegian Business Management Platform for Coach Operators using Django REST Framework} \vspace{-2pt}
+        \resumeItemSmall{Involved in the backend development of Pyramid, a job site project in Laravel and Moodle. Develop the JWT, SSO login, custom plugins etc.} \vspace{-2pt}
+        \resumeItemSmall{Developed e-commerce website in wordpress. Contributed in the UI design alongside custom Wordpress plugins}
+        \resumeItemSmall{Developed different custom Moodle plugins according to customer needs} \vspace{-2pt}
+        \resumeItem{\textbf{Skills: PHP, Python, Laravel, Django, WordPress, MySQL, PostgreSQL}}
     \ExperienceItemListEnd
+
 \resumeSubHeadingListEnd
+
+
+
+%%%%%%%%%%%%%%%%%%  Relevent Courses  %%%%%%%%%%%%%%%%%%
+% \section{Relevent Courses}
+%         \begin{multicols}{3}
+%             \begin{itemize}[itemsep=-2pt, parsep=3pt]
+%                 \item Object Oriented Programming 
+%                 \item Data Structures and Algorithms
+%                 \item Software Engineering 
+%                 \item Database Management Systems
+%                 \item Computer Networks
+%                 \item Operating Systems
+%             \end{itemize}
+%         \end{multicols}
+        
+
+
+%%%%%%%%%%%%%%%%%%%%  Thesis and Researchs  %%%%%%%%%%%%%%%%%%%%
+\section{Research and Publications}
+\resumeSubHeadingListStart
+    
+    % Alzheimer Disease Detection
+    \researchProjectItem
+    {
+        %title
+        \textbf{An Analysis on Structural MRI Images for Better Alzheimer Disease Detection using Deep Neural Networks} 
+        % Necessary Technology
+         $|$ \emph{\small Deep learning, CNN, Python, Tensorflow, OpenCV}
+        % Paper Link 
+        $|$ \href{https://dl.acm.org/doi/10.1145/3723178.3723302}{\textcolor{urlcolor}{\small Link}}
+    }
+    % 
+    % Time
+    {January, 2024}
+    % Description
+    {This research focuses on improving Alzheimer’s disease classification using deep learning and structural MRI images. The OASIS dataset was preprocessed using various image-cleaning techniques to remove noise and unnecessary information. The processed images were then used to fine-tune five pre-trained models: VGG16, VGG19, ResNet50, MobileNet, and XceptionNet. Experimental results demonstrated that image preprocessing significantly improves classification performance, with MobileNet achieving the best results in terms of accuracy, sensitivity, precision, and F1-score.}
+
+    % % Research: 2
+    % \researchProjectItem
+    % {
+    %     %title
+    %     \textbf{An Analysis on Structural MRI Images for Better Alzheimer Disease Detection using Deep Neural Networks} 
+    %     % Necessary Technology
+    %      $|$ \emph{\small Deep learning, CNN, Python, Tensorflow, OpenCV}
+    % }
+    % % Time
+    % {January, 2025}
+    % % Description
+    % {The objective of the research work is to classify different stages of Alzheimer's Disease from structural MRI using CNN based model. This research work is being reviewed by International Conference on Computing Advancements - ICCA 2024.}
+
+\resumeSubHeadingListEnd
+
+
 
 %%%%%%%%%%%%%%%%%%%%  Education  %%%%%%%%%%%%%%%%%%%%
 \section{Education}
@@ -192,9 +258,9 @@ and engineering solutions that address emerging challenges in intelligent and se
     % Khulna University of Engineering & Technology
     \resumeSubheading
     {Bachelor of Science in Computer Science}{CGPA -- 3.81/ 4.00}
-    {Khulna University of Engineering \& Technology}{2019 -- 2024}
+    {Khulna University of Engineering \& Technology}{2019 -- 2024}    
     \vspace{-9pt}
-
+       
     % Notre Dame College, Dhaka
     \resumeSubheading
     {Higher Secondary School Certificate}{GPA -- 5.00/ 5.00}
@@ -207,146 +273,154 @@ and engineering solutions that address emerging challenges in intelligent and se
     % {Monipur High School \& College}{2006 -- 2016}
 \resumeSubHeadingListEnd
 
-%%%%%%%%%%%%%%%%%%  Relevent Courses  %%%%%%%%%%%%%%%%%%
-% \section{Relevent Courses}
-%         \begin{multicols}{3}
-%             \begin{itemize}[itemsep=-2pt, parsep=3pt]
-%                 \item Object Oriented Programming
-%                 \item Data Structures and Algorithms
-%                 \item Software Engineering
-%                 \item Database Management Systems
-%                 \item Computer Networks
-%                 \item Operating Systems
-%             \end{itemize}
-%         \end{multicols}
 
-%%%%%%%%%%%%%%%%%%%%  Researches  %%%%%%%%%%%%%%%%%%%%
-\section{Research and Publications}
-\resumeSubHeadingListStart
-    % Research: 1
-    \researchProjectItem
-    {
-        \textbf{An Analysis on Structural MRI Images for Better Alzheimer Disease Detection using Deep Neural Networks}
-         $|$ \emph{\small Deep learning, CNN, Python, Tensorflow, OpenCV}
-         $|$ \href{https://dl.acm.org/doi/10.1145/3723178.3723302}{\textcolor{urlcolor}{\small Link}}
-    }
-    {January, 2024}
-    {
-        The objective of the research work is to classify different stages of
-        Alzheimer's Disease from structural MRI using a CNN-based model. This
-        research work has been presented at the International Conference on
-        Computing Advancements (ICCA), 2024. This study enhances Alzheimer's
-        disease classification by applying pre-processing techniques to structural
-        MRI images and using pre-trained models like VGG16, ResNet50, and MobileNet.
-        Using the OASIS dataset, MobileNet achieved the best results, showing that
-        pre-processing significantly boosts classification performance.
-    }
-\resumeSubHeadingListEnd
 
-%%%%%%%%%%%%%%%%%%%%  Projects  %%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%  Major Projects  %%%%%%%%%%%%%%%%%%%%
 \section{Major Projects}
 \resumeSubHeadingListStart
-    % Project: motoXchange
-    \researchProjectItem
-    {
-        \textbf{motoXchange} 
-        $|$ \emph{\small PHP, HTML, CSS, JavaScript, MySQL} 
-        $|$ \href{https://github.com/RIfatArefin32/motoXchange}{\textcolor{urlcolor}{\small Project Link}}
-        
-    }
-    {January, 2025}
-    {
-        A web platform where people can buy, sell and exchange their used cars. 
-        It is developed using HTML, CSS, JavaScript and PHP without using any framework.
-    }
 
-    % Project: Service Now
+     % Project: Viking POS
     \researchProjectItem
     {
-        \textbf{Service-Now}
-        $|$ \emph{\small Flutter, Dart, Google Map API}
-        $|$ \href{https://github.com/RifatArefin32/Service-Now-Merge-User-Provider}{\textcolor{urlcolor}{\small Project Link}}
+        % Title
+        \textbf{Viking POS}
+        % Necessary Technology 
+        $|$ \emph{\small C++, Python, SQLiteDB, REST APIs, Event-driven programming, Test-driven programming, Linux, Docker}
+        % Link 
+        $|$ \href{https://www.fiftytwo.com/52viking-pos}{\textcolor{urlcolor}{\small Link}}
     }
-    {September, 2022}
+    % Time
+    {March, 2025}
+    % Description
+    {Retail POS solutions that simplify retail operations, elevate customer experiences, and 
+    increase efficiency. As a backend engineer, I have developed some core features like offline card 
+    payment system, receipt reprint and contributed to improve different features e.g Discount System, 
+    Sale Operation, Payment Operation and bug fixing.}
+
+
+     % Project: Ferdia TEQ
+    \researchProjectItem
     {
-        This is a dynamic service application. In this project, 
-        there are several providers who provide services in response to service 
-        call from customers. The location of service seeker and the provider
+        % Title
+        \textbf{Ferdia (TEQ)}
+        % Necessary Technology 
+        $|$ \emph{\small Python, Django REST Framework, PostgreSQL, Vue.js, Docker, MongoDB}
+        % Link 
+        $|$ \href{https://developer.ferdia.co/}{\textcolor{urlcolor}{\small Link}}
     }
+    % Time
+    {October, 2024}
+    % Description
+    {Worked as the backend developer in the TEQ, The Business Management Platform for Coach 
+    Operators transportation platform used by coach operators in Norway for managing fleet 
+    operations and transportation services. Developed scalable APIs using Django and built dynamic 
+    user interfaces with Vue.js}
+    
+
+    % Project: MotoXchange
+    \researchProjectItem
+    {
+        % Title
+        \textbf{motoXchange}
+        % Necessary Technology 
+        $|$ \emph{\small PHP, HTML, CSS, JavaScript, MySQL}
+        % Link 
+        $|$ \href{https://github.com/RifatArefin32/motoXchange}{\textcolor{urlcolor}{\small Link}}
+    }
+    % Time
+    {September, 2022}
+    % Description
+    {A web platform where people can buy, sell and exchange their used cars. People post their car listings 
+    and potential buyers can view and contact them. It is developed using HTML, CSS, JavaScript and PHP 
+    without using any framework.}
+
+
+    % % Project: Service-Now
+    % \researchProjectItem
+    % {
+    %    % title 
+    %     \textbf{Service-Now}
+    %     % Necessary Technology 
+    %     $|$ \emph{\small Flutter, Dart, Google Map API, Google Firebase}
+    %     % Link 
+    %     $|$ \href{https://github.com/RifatArefin32/Service-Now-Merge-User-Provider}{\textcolor{urlcolor}{\small Link}}
+    % }
+    %  % Time
+    % {September, 2022}
+    % % Description
+    % {This is a dynamic service application. In this project, there are several providers who provide services in response to service call from customers. The location of service seeker and the provider}
+
+
+    % % Project: Buffalo Burger
+    % \researchProjectItem
+    % % title 
+    % {\textbf{Buffalo Burger}
+    % % Necessary Technology 
+    % $|$ \emph{\small Java, JavaFx, MySQL}
+    % % Link 
+    % $|$ \href{https://github.com/RifatArefin32/Buffalo-Burger}{\textcolor{urlcolor}{\small Link}}
+    % }
+    % % Time
+    % {June, 2021}
+    % % Description
+    % {A desktop application using JavaFx which is basically a cloud restaurant management system that has customer interface and admin control as well.}
+    
 
     % Project: Mahjong Tiles
     \researchProjectItem
-    {
-        \textbf{Mahjong Tiles}
-        $|$ \emph{\small Python, Tkinter}
-        $|$ \href{https://github.com/RifatArefin32/Mahjong-Tiles_AI-Game}{\textcolor{urlcolor}{\small Project Link}}
+    % title 
+    {\textbf{Mahjong Tiles}
+    % Necessary Technology 
+    $|$ \emph{\small Python, Tkinter}
+    % Link 
+    $|$ \href{https://github.com/RifatArefin32/Mahjong-Tiles_AI-Game}{\textcolor{urlcolor}{\small Link}}
     }
+    % Time
     {June, 2023}
-    {
-        This is a game project developed in python. This is a two players game 
-        project. User can play with computer as well. Computer moves are determined 
-        by minimax algorithm and alpha-beta pruning.
-    }
+    % Description
+    {This is a game project developed in python. This is a two players game project. User can play 
+    with computer as well. Computer moves are determined by minimax algorithm and alpha-beta pruning.}
+    
 
-    % Project: Buffalo Burger
-    \researchProjectItem
-    {
-        \textbf{Buffalo Burger} 
-        $|$ \emph{\small Java, JavaFx, MySQL} 
-        $|$ \href{https://github.com/RifatArefin32/Buffalo-Burger}{\textcolor{urlcolor}{\small Project Link}}
-    }
-    {June, 2021}
-    {
-        A desktop application using JavaFx which is basically a cloud restaurant 
-        management system that has customer interface and admin control as well.
-    }
-
-    % Project: 3D food court design
-    \researchProjectItem
-    {
-        \textbf{3D food court design}
-        $|$ \emph{\small C, OpenGL 3.3}
-        $|$ \href{https://github.com/RifatArefin32/Mahjong-Tiles_AI-Game}{\textcolor{urlcolor}{\small Project Link}}
-    }
-    {November, 2023}
-    {
-        Computer Graphics project in OpenGL that incorporates the basic theories 
-        of Computer Graphics. This project reflects a 3D design idea of a food 
-        court that comprises different shops selling varieties of foods and open 
-        space for customers to sit down and enjoy their times.
-    }
-
-    % Project: Online Car Showroom Database Management System
-    \researchProjectItem
-    {
-        \textbf{Online Car Showroom Database Management System}
-        $|$ \emph{\small SQL, PLSQL}
-        $|$ \href{https://github.com/RIfatArefin32/Online-Car-Showroom-Database-Management-System}{\textcolor{urlcolor}{\small Project Link}}
-    }
-    {July, 2022}
-    {
-        A database management project that includes almost all necessary queries 
-        to maintain a Car Showroom.
-    }
+    % % Project: 3D food court design
+    % \researchProjectItem
+    % % title 
+    % {\textbf{3D food court design}
+    % % Necessary Technology 
+    % $|$ \emph{\small C, OpenGL 3.3}
+    % % Link 
+    % $|$ \href{https://github.com/RifatArefin32/3D-Food-Court-in-OpenGL}{\textcolor{urlcolor}{\small Link}}
+    % }
+    % % Time
+    % {November, 2023}
+    % % Description
+    % {Computer Graphics project in OpenGL that incorporates the basic theories of Computer Graphics. 
+    % This project reflects a 3D design idea of a food court that comprises different shops selling 
+    % varieties of foods and open space for customers to sit down and enjoy their times.}
+    
 \resumeSubHeadingListEnd
+
+
 
 %%%%%%%%%%%%%%%%%%  Technical Skills  %%%%%%%%%%%%%%%%%%
 \section{Technical Skills}
 \resumeItemListStart
-    \resumeItem{\textbf{Programming Languages: }C++, Python, PHP, JavaScript, HTML, CSS}
+    \resumeItem{\textbf{Programming Languages: }C++, Python, PHP} 
     \vspace{-6pt}
-    \resumeItem{\textbf{Backend \& Web Development: }Django, Django REST Framework, Laravel, WordPress}
+    \resumeItem{\textbf{Backend Engineering: }Django, Django REST Framework (DRF), Laravel, RESTful APIs} 
     \vspace{-6pt}
-    \resumeItem{\textbf{Databases \& Data: }MySQL, PostgreSQL, MongoDB, SQLite}
+    \resumeItem{\textbf{Software Architecture: }Microservices Architecture, Event-Driven Architecture, Multithreading, OOP, SOLID, Design Patterns} 
     \vspace{-6pt}
-    % \resumeItem{\textbf{Software Engineering: }OOP, Test-Driven Development, Multithreading \& Concurrency, REST APIs}
-    % \vspace{-6pt}
-    % \resumeItem{\textbf{AI \& Machine Learning: }TensorFlow, OpenCV, Deep Learning, Computer Vision}
-    % \vspace{-6pt}
-    \resumeItem{\textbf{AI-Assisted \& Agentic Development: }AI Coding Agents e.g. Codex, MCP, AI-assisted Code Generation, Code Review \& Refactoring}
+    \resumeItem{\textbf{Agentic Engineering: }Harness Engineering, Agentic Workflows with Claude Code and Codex, Agent Skills, MCP, Multi-Agent Systems} 
     \vspace{-6pt}
-    \resumeItem{\textbf{Others: }Docker, Git, GitHub, Linux}
+    \resumeItem{\textbf{Databases: }PostgreSQL, MySQL, MongoDB} 
+    \vspace{-6pt}
+    \resumeItem{\textbf{DevOps \& Development Tools: }Docker, Docker Compose, Git, GitHub, Linux} 
+    \vspace{-6pt}
+    \resumeItem{\textbf{Other Technologies: }TensorFlow, OpenCV, OpenGL, Flutter, Android Studio, WordPress, Moodle}
 \resumeItemListEnd
+
+
 
 %%%%%%%%%%%%%%%%%%  Problem Solving Achievements  %%%%%%%%%%%%%%%%%%
 \section{Problem Solving Achievements}
@@ -354,36 +428,38 @@ and engineering solutions that address emerging challenges in intelligent and se
 Solved \textbf{1200+} programming problems and participated onsite and online programming contests.
 \vspace{-5pt}
 \resumeItemListStart
-    \resumeItem{\textbf{Codeforces:} \textcolor{urlcolor}{\href{https://codeforces.com/profile/3_aRrIeFfAiTn_2}{3\_aRrIeFfAiTn\_2}}, \textbf{Max Rating 1370}, Solved 800+ problems}
+    % \resumeItem{\textbf{Codeforces:} \textcolor{urlcolor}{\href{https://codeforces.com/profile/3_aRrIeFfAiTn_2}{3\_aRrIeFfAiTn\_2}}, \textbf{Max Rating 1370}, Solved 800+ problems} 
+    % \vspace{-6pt}
+    \resumeItem{\textbf{Codeforces:} \textcolor{urlcolor}{\href{https://codeforces.com/profile/3_aRrIeFfAiTn_2}{3\_aRrIeFfAiTn\_2}}, Solved 800+ problems} 
     \vspace{-6pt}
-    \resumeItem{\textbf{AtCoder:} \textcolor{urlcolor}{\href{https://atcoder.jp/users/RifatArefin32}{RifatArefin32}}, Solved 200+ problems.}
+    \resumeItem{\textbf{AtCoder:} \textcolor{urlcolor}{\href{https://atcoder.jp/users/RifatArefin32}{RifatArefin32}}, Solved 200+ problems.} 
     \vspace{-6pt}
     \resumeItem{\textbf{LeetCode:} \textcolor{urlcolor}{\href{https://leetcode.com/RifatArefin32/}{RifatArefin32}}, Solved 150+ problems.}
     \vspace{-6pt}
     \resumeItem{\textbf{LightOJ:} \textcolor{urlcolor}{\href{https://lightoj.com/user/rifat_arefin32}{rifat\_arefin32}}, Solved 50+ problems.}
 \resumeItemListEnd
 
+
+
 %%%%%%%%%%%%%%%%%%  Achievements  %%%%%%%%%%%%%%%%%%
 \section{Achievements}
  \resumeItemListStart
-    \resumeItem{\textbf{DEAN’s Awards, Faculty of EEE, } Session 2019-20, 2020-21 and 2021-22}
+    \resumeItem{\textbf{DEAN’s Awards, Faculty of EEE, } Session 2019-20, 2020-21 and 2021-22} 
     \vspace{-6pt}
-
     \resumeItem{\textbf{KUET Technical Scholarships, } Session 2019-20, 2020-21 and 2021-22}
     \vspace{-6pt}
-
     \resumeItem{\textbf{Best Team from 2k18 Batch, position-11, } Intra KUET Programming Contest 2022}
     \vspace{-6pt}
-
-    \resumeItem{\textbf{Board Scholarships, } Dhaka Education Board}
+    
+    \resumeItem{\textbf{Board Scholarships, } Dhaka Education Board}  
 \resumeItemListEnd
 
 %%%%%%%%%%%%%%%%%%  Extra Curricular Activities  %%%%%%%%%%%%%%%%%%
 \section{Extra Curricular Activities}
 \resumeItemListStart
-    \resumeItem{\textbf{Workshop Manager, } Hardware Acceleration Club of KUET (HACK)}
+    \resumeItem{\textbf{Workshop Manager, } Hardware Acceleration Club of KUET (HACK)} 
     \vspace{-6pt}
-    \resumeItem{\textbf{Joint Secretary, } Bit2Byte (Research \& Development Club of KUET)}
+    \resumeItem{\textbf{Joint Secretary, } Bit2Byte (Research \& Development Club of KUET)} 
     \vspace{-6pt}
     \resumeItem{\textbf{Senior Mentor (Boys), } Special Group Interested in Programming Contest (SGIPC)}
 \resumeItemListEnd
@@ -391,9 +467,9 @@ Solved \textbf{1200+} programming problems and participated onsite and online pr
 %%%%%%%%%%%%%%%%%%  Personal Information  %%%%%%%%%%%%%%%%%%
 % \section{Personal Information}
 % \resumeItemListStart
-%     \resumeItem{\textbf{Father's Name:} Md. Ali Haider}
+%     \resumeItem{\textbf{Father's Name:} Md. Ali Haider} 
 %     \vspace{-6pt}
-%     \resumeItem{\textbf{Mother's Name:} Manija Haider}
+%     \resumeItem{\textbf{Mother's Name:} Manija Haider} 
 %     \vspace{-6pt}
 %     \resumeItem{\textbf{Date of Birth:} 04 March, 2000}
 %     \vspace{-6pt}
@@ -407,9 +483,9 @@ Solved \textbf{1200+} programming problems and participated onsite and online pr
 %     \vspace{-6pt}
 %     \resumeItem{\textbf{Permanent Address:} Vill: Anupampur, P.S. + P.O.: Charghat, Dist.: Rajshahi}
 %     \vspace{-6pt}
-%     \resumeItem{\textbf{Present Address:} Road-1, House-2, Block-F, Mirpur-2, Dhaka-1216}
+%     \resumeItem{\textbf{Present Address:} Road-1, House-2, Block-F, Mirpur-2, Dhaka-1216} 
 %     \vspace{-6pt}
-%     \resumeItem{\textbf{Language:} Bengali, English}
+%     \resumeItem{\textbf{Language:} Bengali, English} 
 % \resumeItemListEnd
 
 %%%%%%%%%%%%%%%%%%  References  %%%%%%%%%%%%%%%%%%
@@ -417,6 +493,7 @@ Solved \textbf{1200+} programming problems and participated onsite and online pr
 \vspace{2pt}
     \setlength{\columnsep}{50pt}
     \begin{multicols}{2}
+    \raggedright
 
     \noindent
     %%%%%% Teacher 1 %%%%%
@@ -432,7 +509,7 @@ Solved \textbf{1200+} programming problems and participated onsite and online pr
     Khulna University of Engineering \& Technology (KUET) \\
     Phone: +880 1758073936 \\
     Email: imran@cse.kuet.ac.bd
-
+    
     \columnbreak
     \noindent
     %%%%%% Teacher 2 %%%%%
@@ -442,14 +519,13 @@ Solved \textbf{1200+} programming problems and participated onsite and online pr
     Khulna University of Engineering \& Technology (KUET) \\
     Phone: +880 1924332593 \\
     Email: mahmud@cse.kuet.ac.bd
-
+    
     % \textbf{Abdul Aziz} \\
     % Assistant Professor \\
     % Department of Computer Science and Engineering,\\
     % Khulna University of Engineering \& Technology (KUET) \\
     % Phone: +880 1753258105 \\
     % Email: abdulaziz@cse.kuet.ac.bd
-
     \end{multicols}
 
 \end{document}
